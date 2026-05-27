@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CuacaCerdas - chatbot cuaca berbasis AI dengan Wit.ai dan WeatherAPI." />
+  <title>CuacaCerdas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Panel navigasi">
+      <div class="brand-card compact-card">
+        <div class="brand-mark" aria-hidden="true">☁️</div>
+        <div>
+          <p class="eyebrow">AI Weather Assistant</p>
+          <h1>CuacaCerdas</h1>
+          <p class="subtle">Cuaca real-time • Wit.ai • WeatherAPI</p>
+        </div>
+      </div>
+
+
+      <div class="compact-card action-card">
+        <button id="locationBtn" class="location-btn" type="button" aria-label="Gunakan lokasi browser">
+          <span>📍</span>
+          <span>Gunakan lokasi saya</span>
+        </button>
+        <p id="locationNote" class="helper-text">Masukkan nama kota atau aktifkan lokasi.</p>
+      </div>
+
+      <div class="compact-card shortcuts-card">
+        <div class="card-title-row">
+          <h2>Shortcut</h2>
+        </div>
+        <div class="shortcut-list" aria-label="Shortcut pertanyaan">
+          <button class="quick-chip" type="button" data-shortcut="cuaca">Cuaca</button>
+          <button class="quick-chip" type="button" data-shortcut="hujan_besok">Hujan besok</button>
+          <button class="quick-chip" type="button" data-shortcut="suhu">Suhu</button>
+          <button class="quick-chip" type="button" data-shortcut="rekomendasi">Rekomendasi</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="chat-panel" aria-label="Chatbot CuacaCerdas">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">Kelompok 5 • Kecerdasan Buatan</p>
+          <h2>Asisten Cuaca</h2>
+        </div>
+        <div class="header-meta">
+          <span id="sessionBadge" class="session-badge">Sesi aktif</span>
+        </div>
+      </header>
+
+      <section id="chatBox" class="chat-box" aria-live="polite"></section>
+
+      <form id="chatForm" class="composer" autocomplete="off">
+        <div class="input-shell">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Tulis pertanyaan... contoh: Perlu bawa payung di Jayapura?"
+            aria-label="Pesan untuk CuacaCerdas"
+          />
+          <button id="sendBtn" type="submit">
+            <span>Kirim</span>
+            <span aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <template id="messageTemplate">
+    <article class="message">
+      <div class="avatar" aria-hidden="true"></div>
+      <div class="bubble">
+        <div class="message-text"></div>
+        <div class="weather-card" hidden></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
